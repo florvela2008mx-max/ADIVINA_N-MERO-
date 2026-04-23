@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adivina el número</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #f5e6cc, #e6d3a3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .contenedor {
+        background: #fffaf0;
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        width: 300px;
+        box-shadow: 0 10px 20px rgba(120, 100, 70, 0.3);
+    }
+
+    h1 {
+        margin-bottom: 15px;
+        color: #8b6f47;
+    }
+
+    input {
+        width: 80%;
+        padding: 10px;
+        font-size: 16px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        border: 1px solid #d6c2a3;
+        text-align: center;
+        background: #fffaf0;
+        color: #5c4a2d;
+    }
+
+    button {
+        padding: 10px 15px;
+        margin: 5px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .comprobar {
+        background: #c2a878;
+        color: white;
+    }
+
+    .reiniciar {
+        background: #a67c52;
+        color: white;
+    }
+
+    #resultado {
+        margin-top: 15px;
+        font-weight: bold;
+        color: #5c4a2d;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <h1>Adivina el número</h1>
+
+    <input type="number" id="numeroUsuario" placeholder="Escribe un número">
+
+    <br>
+
+    <button class="comprobar" onclick="comprobarNumero()">Comprobar</button>
+    <button class="reiniciar" onclick="reiniciarJuego()">Reiniciar</button>
+
+    <p id="resultado"></p>
+</div>
+
+<script>
+    let numeroSecreto = Math.floor(Math.random() * 100) + 1;
+
+    function comprobarNumero() {
+        let input = document.getElementById("numeroUsuario").value;
+        let resultado = document.getElementById("resultado");
+
+        if (input === "") {
+            resultado.textContent = "Escribe un número";
+            return;
+        }
+
+        let numeroUsuario = Number(input);
+
+        if (numeroUsuario < numeroSecreto) {
+            resultado.textContent = "El número es mayor";
+        } else if (numeroUsuario > numeroSecreto) {
+            resultado.textContent = "El número es menor";
+        } else {
+            resultado.textContent = "¡ADIVINASTE!";
+        }
+    }
+
+    function reiniciarJuego() {
+        numeroSecreto = Math.floor(Math.random() * 100) + 1;
+        document.getElementById("numeroUsuario").value = "";
+        document.getElementById("resultado").textContent = "";
+    }
+</script>
+
+</body>
+</html>
